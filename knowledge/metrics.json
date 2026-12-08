@@ -60,7 +60,7 @@
       101.91
     ],
     "last": [
-      "2026-11-27",
+      "2026-12-07",
       101.91
     ],
     "max_drawdown_pct": 0.0,
@@ -68,6 +68,10 @@
       "2026-11": {
         "return_pct": 0.0,
         "baseline": "first logged close of month (partial)"
+      },
+      "2026-12": {
+        "return_pct": 0.0,
+        "baseline": "prior month close"
       }
     }
   },
