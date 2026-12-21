@@ -77,6 +77,14 @@ Promotion to `supported` needs the test, sample size and both date ranges writte
 5. Commit the `knowledge/` folder and push to the working branch. Retry up to four times only for network errors. If the push is refused or still fails, flag it once that day in the log and carry on; never let this block position management.
 6. Mirror the folder into the scratchpad as a second local copy: `rm -rf <scratchpad>/knowledge_mirror && cp -r knowledge <scratchpad>/knowledge_mirror`. If this folder is ever missing and the branch cannot be fetched, copy the mirror back.
 
+**Afternoon run, P-0004 paper tracking (started 2026-12-21; paper only, never real orders).** Rules are in `proposals.md` P-0004. After the close, using completed daily bars for QQQ and TQQQ:
+1. Compute QQQ's 200-day simple moving average of closes. Signal is ON if QQQ's last completed close is above it, OFF if below. No band.
+2. State change takes effect at the next regular-session open. OFF to ON: paper-buy TQQQ with 50% of paper value at that open. ON to OFF: paper-sell all at that open. Otherwise hold. Paper account starts at the real account value on 2026-12-21 ($101.91), cash earns 0, 0.1% slippage per side.
+3. Two tracks: `mech` follows the signal mechanically. `news` follows it only if the run's news read for the intended holding period is not clearly bearish (on a bearish read it stays in cash, and records the call, the sources, the intended hold, target and invalidation level). Record each track's value.
+4. Append one line to `knowledge/paper_p0004.jsonl`: date, QQQ close, SMA200, signal, TQQQ close, mech position/value, news position/value, news call, note. Add a `kind: paper` record to `decisions.jsonl` for each entry or exit.
+5. Also record whether one whole TQQQ share would fit (share price <= 60% of paper value), because a resting stop needs whole shares.
+6. Earliest review: 2027-01-18 (4 weeks). A trend rule trades only a few times a year, so four weeks will test the bookkeeping and the news step more than the edge; the owner decides how long to continue.
+
 **Friday afternoon, in addition.** Test one open hypothesis on broker history. Write the rule first, explore on the earliest 70% of dates, confirm on the latest 30%, and record the sample size and how many variants were tried. Review `proposals.md`.
 
 ## Guardrails
