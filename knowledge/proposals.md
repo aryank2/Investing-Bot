@@ -18,3 +18,9 @@ Format per proposal: id, date, what would change, evidence for each gate, risks,
 - **Evidence so far:** none. n=2 anecdotes; hindsight on one chosen low. No historical test, out-of-sample check or paper tracking has been run. Missed upside is not realized P&L.
 - **Risks:** BEAR regimes also contain long runs of failed bounces; the 12/14-12/15 days fell further after any 'oversold' reading. A rule fitted to this rebound is overfit by construction. At about $102 the account gains about $3 per 3% SPY move.
 - **Status:** draft. Needs gates 1-4 above, including owner approval.
+
+### P-0002 (draft, 2026-12-21): widen mean-reversion beyond the RANGE regime
+- **Evidence (gate 1, in-sample + one split):** backtests/2026-12-21_backtest.md. RANGE-only mean-reversion = 23-31 trades in 10 years, no edge. Allowing entries in any regime where the stock is above its own rising/flat 200EMA gave 250-300 trades, TEST Calmar 0.44-0.62 vs -0.04. Best train-selected variant: z <= -1.5, RSI2 < 15, stop 1 ATR below the signal-day low, 10-day time stop, stocks only.
+- **Not done:** no out-of-sample on other dates or symbols, no paper tracking, no survivorship-free universe. Test CAGR was below buy-and-hold; the case is lower drawdown, not higher profit.
+- **Risks:** survivorship bias in the watchlist, slippage sensitivity, small live account.
+- **Status:** draft (gate 1 partly done). Relates to P-0001.
