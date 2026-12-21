@@ -8,6 +8,9 @@ import numpy as np
 D = json.load(open('data.json'))
 import os
 if os.path.exists('data2.json'): D.update(json.load(open('data2.json')))
+_d3='data3.json'
+if os.path.exists(_d3):
+    _x=json.load(open(_d3)); _x.pop('LIN',None); D.update(_x)
 DATES = [b[0] for b in D['SPY']]
 T = len(DATES)
 SYMS = [s for s in D if s not in ('BIL',)]
@@ -37,10 +40,20 @@ for _s in ['KO','PEP','WMT','PG']: SECTOR[_s]='staples'
 for _s in ['WFC','BAC','C','PYPL']: SECTOR[_s]='fin'
 for _s in ['GE','BA','MMM','CAT','HON','LMT','UPS']: SECTOR[_s]='industrial'
 for _s in ['HD','MCD','NKE','SBUX','F','GM']: SECTOR[_s]='discretionary'
+FRESH = ['ABBV','ABT','TMO','DHR','NEE','UNP','LOW','TGT','MDLZ','MO','PM','CL','SO','DUK','AXP','GS','MS','BLK','SCHW','BKNG','ISRG','INTU','AMAT','MU','LRCX','KLAC','ADI','TJX','SYK','ZTS','REGN']
+for _s in ['ABBV','ABT','TMO','DHR','ZTS','SYK','REGN','ISRG']: SECTOR[_s]='health'
+for _s in ['NEE','SO','DUK']: SECTOR[_s]='util'
+SECTOR['UNP']='industrial'
+for _s in ['LOW','TGT','TJX','BKNG']: SECTOR[_s]='discretionary'
+for _s in ['MDLZ','MO','PM','CL']: SECTOR[_s]='staples'
+for _s in ['AXP','GS','MS','BLK','SCHW']: SECTOR[_s]='fin'
+for _s in ['INTU','AMAT','MU','LRCX','KLAC','ADI']: SECTOR[_s]='tech'
 UNIV = {
     'stocks': [SI[s] for s in STOCKS],
     'etf': [SI[s] for s in ETFS],
     'all': [SI[s] for s in STOCKS + ETFS],
+    'fresh': [SI[s] for s in FRESH if s in SI],
+    'all88': [SI[s] for s in STOCKS + NEW + FRESH if s in SI],
     'new': [SI[s] for s in NEW if s in SI],
     'old_new': [SI[s] for s in STOCKS + NEW if s in SI],
     'all_nolev': [SI[s] for s in STOCKS + ETFS if s not in LEV],

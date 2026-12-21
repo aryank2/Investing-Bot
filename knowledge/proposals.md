@@ -33,7 +33,8 @@ Format per proposal: id, date, what would change, evidence for each gate, risks,
 - **Honest reading:** most of the gain is more time invested, not better entries. It does not beat buy and hold on return. It lowers drawdown versus buy and hold, but more exposure at higher risk tiers raised drawdowns toward market levels (-35% to -42% at 5-8% risk).
 - **Not done:** the RSI band and trail were chosen on the 17 tuning symbols; no separate date split on the new symbols; no survivorship-free universe; no paper tracking; earnings blackout and whole-share limits not modelled.
 - **Required with any implementation:** the news bullish/bearish read described below.
-- **Status:** draft. Gate 1 partly done; gates 2 to 4 outstanding.
+- **Gate 2 result (2026-12-21):** 31 fresh symbols, pre-registered criteria: criteria 1, 2, 3, 5 and 6 passed (CAGR 8.3% vs 3.7%, drawdown -19.2%, 162/162 neighbors positive); criterion 4 FAILED (holdout 2023+ CAGR 6.1% vs 7.2% as programmed). Entries no better than random (gain is exposure). See backtests/2026-12-21_p0003_results.md.
+- **Status:** failed gate 2 on one pre-registered criterion; not adopted. Next only if the owner waives criterion 4 or approves paper tracking (gate 3).
 
 ## Owner requirement for every future implementation (2026-12-21)
 Whenever any proposal is implemented, each run must read the market and financial news (news_protocol.md) before opening a trade and decide whether it is bullish or bearish for the period the trade will be held. The holding period, profit target and invalidation level come from that read together with market conditions, risk management and the strategy. This step cannot be backtested (no historical news feed), so it is evaluated only in paper tracking; every paper record must store the news read and the call made.
