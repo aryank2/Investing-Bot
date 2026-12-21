@@ -54,6 +54,7 @@ UNIV = {
     'all': [SI[s] for s in STOCKS + ETFS],
     'fresh': [SI[s] for s in FRESH if s in SI],
     'all88': [SI[s] for s in STOCKS + NEW + FRESH if s in SI],
+    'nf': [SI[s] for s in NEW + FRESH if s in SI],
     'new': [SI[s] for s in NEW if s in SI],
     'old_new': [SI[s] for s in STOCKS + NEW if s in SI],
     'all_nolev': [SI[s] for s in STOCKS + ETFS if s not in LEV],
@@ -174,7 +175,7 @@ def build_cands(sigs, universe):
 
 # ---- simulator ----
 def sim(cands, risk=0.01, trend_gate='regime', mr_gate='range', trail_mult=3.0, be=True, bear_exit=True,
-        mr_ts=7, gld=0.0, slip=0.0005, max_pos=6, per_sector=2, heat=0.05, sector_risk=0.02, notional=0.20,
+        mr_ts=7, gld=0.0, stop_mode='intraday', slip=0.0005, max_pos=6, per_sector=2, heat=0.05, sector_risk=0.02, notional=0.20,
         start=None, equity0=100000.0):
     start = T0 if start is None else start
     cash = equity0; pos = []  # dict
@@ -219,7 +220,7 @@ def sim(cands, risk=0.01, trend_gate='regime', mr_gate='range', trail_mult=3.0, 
         keep = []
         for p in pos:
             s = p['s']
-            if L[s, t] <= p['stop']:
+            if stop_mode == 'intraday' and L[s, t] <= p['stop']:
                 px = min(O[s, t], p['stop'])*(1-slip); cash += p['sh']*px
                 trades.append((p['kind'], s, p['t_in'], t, p['entry'], px, p['sh'], p['r0'])); continue
             if p['kind'] == 'mr' and p['t_in'] < t and H[s, t] >= p['target']:
@@ -234,6 +235,7 @@ def sim(cands, risk=0.01, trend_gate='regime', mr_gate='range', trail_mult=3.0, 
         # 4. close: update trailing, decide exits
         for p in pos:
             s = p['s']
+            if stop_mode == 'close' and C[s, t] <= p['stop']: pend_exit.add(id(p)); continue
             if p['kind'] in ('pb', 'dc'):
                 tm = trail_mult[p['kind']] if isinstance(trail_mult, dict) else trail_mult
                 ch = HH22[s, t] - tm*ATR[s, t]
