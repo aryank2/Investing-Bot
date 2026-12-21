@@ -6,6 +6,8 @@ import json, math
 import numpy as np
 
 D = json.load(open('data.json'))
+import os
+if os.path.exists('data2.json'): D.update(json.load(open('data2.json')))
 DATES = [b[0] for b in D['SPY']]
 T = len(DATES)
 SYMS = [s for s in D if s not in ('BIL',)]
@@ -26,10 +28,21 @@ for s in ['JPM','V']: SECTOR[s]='fin'
 SECTOR['COST']='staples'; SECTOR['XLP']='staples'; SECTOR['XLU']='util'
 for s in ['SPY','SCHD','UPRO']: SECTOR[s]='broad'
 SECTOR['GLD']='gold'
+NEW = ['INTC','IBM','GE','XOM','CVX','PFE','KO','PEP','WMT','DIS','BA','CSCO','VZ','T','MRK','JNJ','PG','HD','MCD','NKE','CVS','WFC','BAC','C','ORCL','QCOM','TXN','ADBE','NFLX','PYPL','AMGN','GILD','MMM','CAT','HON','LMT','UPS','SBUX','F','GM']
+for _s in ['INTC','CSCO','ORCL','QCOM','TXN','ADBE','IBM']: SECTOR[_s]='tech'
+for _s in ['NFLX','DIS','T','VZ']: SECTOR[_s]='comm'
+for _s in ['PFE','MRK','JNJ','AMGN','GILD','CVS']: SECTOR[_s]='health'
+for _s in ['XOM','CVX']: SECTOR[_s]='energy'
+for _s in ['KO','PEP','WMT','PG']: SECTOR[_s]='staples'
+for _s in ['WFC','BAC','C','PYPL']: SECTOR[_s]='fin'
+for _s in ['GE','BA','MMM','CAT','HON','LMT','UPS']: SECTOR[_s]='industrial'
+for _s in ['HD','MCD','NKE','SBUX','F','GM']: SECTOR[_s]='discretionary'
 UNIV = {
     'stocks': [SI[s] for s in STOCKS],
     'etf': [SI[s] for s in ETFS],
     'all': [SI[s] for s in STOCKS + ETFS],
+    'new': [SI[s] for s in NEW if s in SI],
+    'old_new': [SI[s] for s in STOCKS + NEW if s in SI],
     'all_nolev': [SI[s] for s in STOCKS + ETFS if s not in LEV],
 }
 

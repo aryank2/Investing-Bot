@@ -23,4 +23,8 @@ Format per proposal: id, date, what would change, evidence for each gate, risks,
 - **Evidence (gate 1, in-sample + one split):** backtests/2026-12-21_backtest.md. RANGE-only mean-reversion = 23-31 trades in 10 years, no edge. Allowing entries in any regime where the stock is above its own rising/flat 200EMA gave 250-300 trades, TEST Calmar 0.44-0.62 vs -0.04. Best train-selected variant: z <= -1.5, RSI2 < 15, stop 1 ATR below the signal-day low, 10-day time stop, stocks only.
 - **Not done:** no out-of-sample on other dates or symbols, no paper tracking, no survivorship-free universe. Test CAGR was below buy-and-hold; the case is lower drawdown, not higher profit.
 - **Risks:** survivorship bias in the watchlist, slippage sensitivity, small live account.
-- **Status:** draft (gate 1 partly done). Relates to P-0001.
+- **Gate 2 result (2026-12-21):** FAILED. On 40 new symbols over 10 years: CAGR -1.3%, avg R -0.06, same as random entries; no stable parameter region. See backtests/2026-12-21_p0002_out_of_sample.md.
+- **Status:** rejected by gate 2 (kept for the record). Relates to P-0001.
+
+## Owner requirement for every future implementation (2026-12-21)
+Whenever any proposal is implemented, each run must read the market and financial news (news_protocol.md) before opening a trade and decide whether it is bullish or bearish for the period the trade will be held. The holding period, profit target and invalidation level come from that read together with market conditions, risk management and the strategy. This step cannot be backtested (no historical news feed), so it is evaluated only in paper tracking; every paper record must store the news read and the call made.
