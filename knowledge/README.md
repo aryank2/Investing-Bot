@@ -83,7 +83,7 @@ Promotion to `supported` needs the test, sample size and both date ranges writte
 3. Two tracks: `mech` follows the signal mechanically. `news` follows it only if the run's news read for the intended holding period is not clearly bearish (on a bearish read it stays in cash, and records the call, the sources, the intended hold, target and invalidation level). Record each track's value.
 4. Append one line to `knowledge/paper_p0004.jsonl`: date, QQQ close, SMA200, signal, TQQQ close, mech position/value, news position/value, news call, note. Add a `kind: paper` record to `decisions.jsonl` for each entry or exit.
 5. Also record whether one whole TQQQ share would fit (share price <= 60% of paper value), because a resting stop needs whole shares.
-6. Earliest review: 2027-01-18 (4 weeks). A trend rule trades only a few times a year, so four weeks will test the bookkeeping and the news step more than the edge; the owner decides how long to continue.
+6. Owner-set review date: 2027-02-22 (2 months). Earlier note: 2027-01-18 (4 weeks) is superseded. A trend rule trades only a few times a year, so four weeks will test the bookkeeping and the news step more than the edge; the owner decides how long to continue.
 
 **Friday afternoon, in addition.** Test one open hypothesis on broker history. Write the rule first, explore on the earliest 70% of dates, confirm on the latest 30%, and record the sample size and how many variants were tried. Review `proposals.md`.
 
