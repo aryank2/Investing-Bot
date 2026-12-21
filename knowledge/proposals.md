@@ -26,5 +26,14 @@ Format per proposal: id, date, what would change, evidence for each gate, risks,
 - **Gate 2 result (2026-12-21):** FAILED. On 40 new symbols over 10 years: CAGR -1.3%, avg R -0.06, same as random entries; no stable parameter region. See backtests/2026-12-21_p0002_out_of_sample.md.
 - **Status:** rejected by gate 2 (kept for the record). Relates to P-0001.
 
+### P-0003 (draft, 2026-12-21): gate trend entries on SPY above its 200EMA instead of the regime classifier
+- **What would change (not live):** trend pullback and 55-day breakout entries would be allowed whenever SPY closes above its own 200EMA (full risk), instead of only in STRONG TREND (full risk) or WEAK TREND (half risk) as classified by ADX plus aligned EMAs. Companion settings tested with it: pullback RSI(14) band 25-65 instead of 35-55, and a 4x ATR chandelier trail instead of 3x. Risk %, caps, stops and the BEAR rules are unchanged.
+- **Why:** the regime gate keeps the account invested about 32% of the time and entries are rare. The simpler gate keeps about 70% invested.
+- **Evidence so far (gate 1 only, backtests/2026-12-21_exposure_test.md):** on 40 symbols not used for tuning, 2016-12 to 2026-12, at the live 2% tier: CAGR 9.2% and max drawdown -19.5%, versus 2.8% and -19.2% as programmed; equal-weight buy and hold of the same stocks made 10.1% with -33.1%, SPY 12.7% with -34.1%. On the 17 tuning symbols: 11.5% and -16.6%.
+- **Honest reading:** most of the gain is more time invested, not better entries. It does not beat buy and hold on return. It lowers drawdown versus buy and hold, but more exposure at higher risk tiers raised drawdowns toward market levels (-35% to -42% at 5-8% risk).
+- **Not done:** the RSI band and trail were chosen on the 17 tuning symbols; no separate date split on the new symbols; no survivorship-free universe; no paper tracking; earnings blackout and whole-share limits not modelled.
+- **Required with any implementation:** the news bullish/bearish read described below.
+- **Status:** draft. Gate 1 partly done; gates 2 to 4 outstanding.
+
 ## Owner requirement for every future implementation (2026-12-21)
 Whenever any proposal is implemented, each run must read the market and financial news (news_protocol.md) before opening a trade and decide whether it is bullish or bearish for the period the trade will be held. The holding period, profit target and invalidation level come from that read together with market conditions, risk management and the strategy. This step cannot be backtested (no historical news feed), so it is evaluated only in paper tracking; every paper record must store the news read and the call made.
