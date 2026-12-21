@@ -11,4 +11,10 @@ Format per proposal: id, date, what would change, evidence for each gate, risks,
 
 ## Open proposals
 
-None.
+### P-0001 (draft, 2026-12-21): a rule for BEAR-regime rebounds
+- **Trigger:** owner pointed out that after the 12/15 dip (SPY close 688.57) the market rose about 5.6% to 727.32 on 12/18 while the account stayed in cash.
+- **Problem:** the daily-bar BEAR filter (below a falling 200EMA) permits only SGOV/GLD, so it cannot take part in sharp rebounds. Two such weeks now: 11/9-11/13 (SPY +2.58%) and 12/15-12/18.
+- **What would change (not live):** a small, capped, stop-protected entry for a defined oversold-reversal signal inside BEAR. The signal, size cap and stop would be written down BEFORE any testing.
+- **Evidence so far:** none. n=2 anecdotes; hindsight on one chosen low. No historical test, out-of-sample check or paper tracking has been run. Missed upside is not realized P&L.
+- **Risks:** BEAR regimes also contain long runs of failed bounces; the 12/14-12/15 days fell further after any 'oversold' reading. A rule fitted to this rebound is overfit by construction. At about $102 the account gains about $3 per 3% SPY move.
+- **Status:** draft. Needs gates 1-4 above, including owner approval.
