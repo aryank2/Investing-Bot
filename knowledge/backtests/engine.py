@@ -175,7 +175,7 @@ def build_cands(sigs, universe):
 
 # ---- simulator ----
 def sim(cands, risk=0.01, trend_gate='regime', mr_gate='range', trail_mult=3.0, be=True, bear_exit=True,
-        mr_ts=7, gld=0.0, stop_mode='intraday', slip=0.0005, max_pos=6, per_sector=2, heat=0.05, sector_risk=0.02, notional=0.20,
+        mr_ts=7, gld=0.0, stop_mode='intraday', whole=False, slip=0.0005, max_pos=6, per_sector=2, heat=0.05, sector_risk=0.02, notional=0.20,
         start=None, equity0=100000.0):
     start = T0 if start is None else start
     cash = equity0; pos = []  # dict
@@ -207,6 +207,7 @@ def sim(cands, risk=0.01, trend_gate='regime', mr_gate='range', trail_mult=3.0, 
                 rd = eq_open*risk*(0.5 if half else 1.0)
                 sh = rd/rps
                 sh = min(sh, notional*eq_open/entry, cash/entry)
+                if whole: sh = float(math.floor(sh))
                 if sh <= 0: continue
                 new_risk = sh*rps
                 cur_risk = sum(max(0.0, p['sh']*(O[p['s'], t] - p['stop'])) for p in pos)
