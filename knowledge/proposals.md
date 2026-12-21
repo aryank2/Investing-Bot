@@ -36,5 +36,11 @@ Format per proposal: id, date, what would change, evidence for each gate, risks,
 - **Gate 2 result (2026-12-21):** 31 fresh symbols, pre-registered criteria: criteria 1, 2, 3, 5 and 6 passed (CAGR 8.3% vs 3.7%, drawdown -19.2%, 162/162 neighbors positive); criterion 4 FAILED (holdout 2023+ CAGR 6.1% vs 7.2% as programmed). Entries no better than random (gain is exposure). See backtests/2026-12-21_p0003_results.md.
 - **Status:** failed gate 2 on one pre-registered criterion; not adopted. Next only if the owner waives criterion 4 or approves paper tracking (gate 3).
 
+### P-0004 (draft, 2026-12-21): replace the stock-picking strategy with a single-fund trend rule
+- **What would change (not live):** hold TQQQ at 50% of the account while QQQ's close is above its 200-day average; hold cash otherwise; exit on the first close below the average. No stock picking, no ADX regime, no mean-reversion. Unlevered alternative: QQQ at 100% above its 200-day average (12.0% / -22% out-of-sample).
+- **Evidence (backtests/2026-12-21_walk_forward_search.md):** 2008-2026, 15.4% CAGR, -31.4% max drawdown, positive in all four sub-periods, smooth parameter plateau; walk-forward procedures did not beat buy-and-hold QQQ on return. About 30% of months reach +5%. Trailing stops reduced returns.
+- **Not done:** fresh-date confirmation beyond this 20-year window, paper tracking (gate 3), news-bias rule untested (cannot be backtested), whole-share handling at about $100 (1 TQQQ share is about 53% of the account), gap/overnight risk of a 3x fund.
+- **Status:** draft; requires the owner's go-ahead for paper tracking.
+
 ## Owner requirement for every future implementation (2026-12-21)
 Whenever any proposal is implemented, each run must read the market and financial news (news_protocol.md) before opening a trade and decide whether it is bullish or bearish for the period the trade will be held. The holding period, profit target and invalidation level come from that read together with market conditions, risk management and the strategy. This step cannot be backtested (no historical news feed), so it is evaluated only in paper tracking; every paper record must store the news read and the call made.
