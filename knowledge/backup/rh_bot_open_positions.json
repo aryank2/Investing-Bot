@@ -1,5 +1,28 @@
 {
-  "positions": {},
+  "positions": {
+    "LLY": {
+      "symbol": "LLY",
+      "side": "long",
+      "qty": 0.014951,
+      "entry_price": 1337.7,
+      "entry_date": "2026-12-24",
+      "strategy": "P-0003 PULLBACK",
+      "fractional": true,
+      "structural_stop": 1252.17,
+      "chandelier_at_entry": 1318.54,
+      "stop_note": "structural stop = 10-session low 1285.35 - 1xATR14 (33.18); chandelier (22-session high 1451.26 - 4xATR14) = 1318.54 applies from the first prior-day run (12/28) and ratchets up only; watched level, no resting stop (fractional)",
+      "target": 1475.25,
+      "target_note": "prior 55-day high; reward:risk about 1.6 to structural stop",
+      "loss_at_structural_stop_usd": 1.28,
+      "loss_at_structural_stop_pct_of_account": 1.25,
+      "planned_hold_days": 9,
+      "review_date": "2027-01-07",
+      "review_note": "review before the Jan 8 jobs report (scheduled event inside window); 12/25 market closed; LLY earnings about Feb 4 (outside window)",
+      "news_bias_at_entry": "NEUTRAL",
+      "invalidation": "close below 1252.17, or SPY closing back below its 200EMA while falling (BEAR flip)",
+      "earliest_ordinary_exit": "2026-12-28 (minimum-hold)"
+    }
+  },
   "closed_positions": [
     {
       "symbol": "MSFT",
