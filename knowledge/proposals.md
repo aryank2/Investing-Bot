@@ -50,3 +50,6 @@ Format per proposal: id, date, what would change, evidence for each gate, risks,
 
 ## Owner requirement for every future implementation (2026-12-21)
 Whenever any proposal is implemented, each run must read the market and financial news (news_protocol.md) before opening a trade and decide whether it is bullish or bearish for the period the trade will be held. The holding period, profit target and invalidation level come from that read together with market conditions, risk management and the strategy. This step cannot be backtested (no historical news feed), so it is evaluated only in paper tracking; every paper record must store the news read and the call made.
+
+### P-0005 update (2026-12-31)
+Second live trade (LLY) also exited at the chandelier trail 4 sessions after entry (-0.73%, -$0.15 vs $1.28 planned at the structural stop). Chandelier floor sat 0.3% below entry. Evidence now n=2 of 2 live P-0003 trades. Status unchanged: draft, needs gates 1-4 and owner approval; nothing live changed.
